@@ -2,3 +2,4 @@ SpeechRecognition==3.14.3
 PyAudio==0.2.14
 pyttsx3==2.99
 pycaw==20251023
+faster-whisper==1.2.1

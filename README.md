@@ -133,3 +133,27 @@ Frases sem a palavra `Honda` são ignoradas silenciosamente.
 
 Este projeto ainda está em desenvolvimento. Novas funcionalidades e melhorias
 de estabilidade poderão ser adicionadas em versões futuras.
+
+## Experimento com faster-whisper
+
+A versão em desenvolvimento inclui um reconhecedor experimental separado da
+Honda principal. Ele carrega o modelo `small` uma vez e permite transcrever
+várias frases em português usando o microfone:
+
+```powershell
+.\.venv\Scripts\python.exe .\test_whisper.py
+```
+
+O texto completo reconhecido e o tempo exclusivo da transcrição são exibidos no
+terminal. O tamanho do modelo pode ser alterado pela constante
+`DEFAULT_MODEL_SIZE` em `speech/whisper_recognizer.py`. Esse experimento ainda
+não substitui o reconhecimento usado pelo assistente.
+
+Para testar experimentalmente os estados de espera e ativação:
+
+```powershell
+.\.venv\Scripts\python.exe .\test_wake_mode.py
+```
+
+O timeout do modo ativo pode ser alterado pela constante `ACTIVE_TIMEOUT` no
+próprio script. Esse modo também permanece separado da inicialização oficial.
