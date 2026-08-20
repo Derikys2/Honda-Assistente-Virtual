@@ -144,6 +144,8 @@ def falar(mecanismo: pyttsx3.Engine, mensagem: str) -> None:
     """Mostra a resposta e a reproduz, de forma síncrona, na mesma instância."""
     print(f"Assistente: {mensagem}")
     try:
+        # Mantém a fala na fila até o loop iniciar (workaround para pyttsx3/SAPI5).
+        mecanismo.proxy.setBusy(True)
         mecanismo.say(mensagem)
         mecanismo.runAndWait()
     except Exception as erro:

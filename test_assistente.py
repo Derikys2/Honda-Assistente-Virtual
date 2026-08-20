@@ -21,8 +21,17 @@ class TestAssistente(unittest.TestCase):
     def test_falar_processa_a_fila_de_voz(self) -> None:
         mecanismo = Mock()
         assistente.falar(mecanismo, "Teste de voz da Honda")
+        mecanismo.proxy.setBusy.assert_called_once_with(True)
         mecanismo.say.assert_called_once_with("Teste de voz da Honda")
         mecanismo.runAndWait.assert_called_once_with()
+
+    def test_duas_respostas_por_voz_consecutivas(self) -> None:
+        mecanismo = Mock()
+        assistente.falar(mecanismo, "Primeira resposta")
+        assistente.falar(mecanismo, "Segunda resposta")
+        self.assertEqual(mecanismo.proxy.setBusy.call_count, 2)
+        self.assertEqual(mecanismo.say.call_count, 2)
+        self.assertEqual(mecanismo.runAndWait.call_count, 2)
 
     def test_configuracao_estavel_do_reconhecedor(self) -> None:
         reconhecedor = assistente.configurar_reconhecedor()
@@ -104,6 +113,22 @@ class TestAssistente(unittest.TestCase):
         falar.assert_called_once_with(
             self.voz, "Hoje é quinta-feira, 20 de agosto de 2026."
         )
+
+    def test_horario_seguido_de_data_na_mesma_voz(self) -> None:
+        mecanismo = Mock()
+        momento = datetime(2026, 8, 20, 17, 5)
+        assistente.informar_horario(mecanismo, momento)
+        assistente.informar_data(mecanismo, momento)
+        self.assertEqual(mecanismo.say.call_count, 2)
+        self.assertEqual(mecanismo.runAndWait.call_count, 2)
+
+    def test_data_seguida_de_horario_na_mesma_voz(self) -> None:
+        mecanismo = Mock()
+        momento = datetime(2026, 8, 20, 17, 5)
+        assistente.informar_data(mecanismo, momento)
+        assistente.informar_horario(mecanismo, momento)
+        self.assertEqual(mecanismo.say.call_count, 2)
+        self.assertEqual(mecanismo.runAndWait.call_count, 2)
 
     @patch("assistente.falar")
     def test_funcao_de_teste_de_voz(self, falar: Mock) -> None:
