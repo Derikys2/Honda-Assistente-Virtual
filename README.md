@@ -111,8 +111,12 @@ Também são aceitas formas como `abra downloads` e `abra a pasta de downloads`.
 - `Honda, qual é a data de hoje?`
 ## Problemas conhecidos
 
-- As respostas de data e horário podem ser exibidas corretamente
-  no terminal sem serem reproduzidas por voz em algumas situações.
+* ~~As respostas de data e horário podem ser exibidas corretamente no terminal sem serem reproduzidas por voz em algumas situações.~~ **Resolvido.**
+* O reconhecimento de voz pode ocasionalmente interpretar uma frase de forma incompleta ou incorreta, principalmente em ambientes com ruído.
+* O tempo de resposta pode variar dependendo da conexão com a internet, já que o reconhecimento de voz atual utiliza um serviço online.
+
+> Esta seção será atualizada conforme novos problemas forem identificados e corrigidos durante o desenvolvimento da Honda.
+
 
 ### Encerramento
 
